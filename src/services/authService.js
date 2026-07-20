@@ -6,8 +6,8 @@ export async function sendOtp(email) {
     return response.data;
   } catch (error) {
     console.error("Error:", error.response?.data || error.message);
-    throw error;
-  }
+    throw error.response?.data || error;
+}
 }
 
 export async function verifyOtp(email, code) {
@@ -18,9 +18,9 @@ export async function verifyOtp(email, code) {
         });
         return response.data
     } catch (error) {
-        console.error(" Error: ", error.response?.data || error.message);
-        throw error;
-    }
+    console.error("Error:", error.response?.data || error.message);
+    throw error.response?.data || error;
+}
 }
 
 export async function getMe() {
@@ -29,7 +29,7 @@ export async function getMe() {
         });
         return response.data
     } catch (error) {
-        console.error(" Error: ", error.response?.data || error.message);
-        throw error;
-    }
+    console.error("Error:", error.response?.data || error.message);
+    throw error.response?.data || error;
+}
 }
