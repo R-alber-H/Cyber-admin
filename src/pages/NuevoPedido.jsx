@@ -2,8 +2,9 @@ import { useState, useEffect } from "react";
 import { useProduct } from '../hooks/useProduct';
 import { TiDelete } from "react-icons/ti";
 import { getPaymentMethod } from "../services/payment_method_service";
-import {create } from "../services/pedidosService"
+import { create } from "../services/pedidosService"
 import { useNavigate } from "react-router-dom";
+import { toast } from 'sonner'
 
 export default function NuevoPedido() {
 
@@ -82,7 +83,7 @@ export default function NuevoPedido() {
     return productos.reduce((acc, item) => {
       const cantidad = Number(item.cantidad) || 0;
       const precio = Number(item.precio) || 0;
-      const subtotal = cantidad * precio ;
+      const subtotal = cantidad * precio;
       return acc + subtotal;
     }, 0);
   };
@@ -95,10 +96,10 @@ export default function NuevoPedido() {
         quantity: Number(item.cantidad),
       }));
 
-    const customer ={
-      name : nombre,
-      dni : dni,
-      email : email,
+    const customer = {
+      name: nombre,
+      dni: dni,
+      email: email,
     };
 
     const pedido = {
@@ -108,10 +109,15 @@ export default function NuevoPedido() {
       is_delivery: delivery,
       delivery_address: direccion,
     };
+    try {
+      await create(pedido);
+      toast.success("Pedido registrado exitosamente");
+      navigate("/pedidos")
+    } catch (error) {
+      console.log("Error:", error)
+      toast.error("Pedido no Registrado")
+    }
 
-    await create(pedido)
-    console.log("Pedido registrado")
-    navigate("/pedidos")
   }
 
   return (
@@ -216,7 +222,7 @@ export default function NuevoPedido() {
               {productos.map((item, index) => (
                 <tr key={item.id}>
                   <td className="py-3 px-4 ">
-                    <input value={item.producto} onChange={(e) => handleProductoChange(item.id, e.target.value)} onBlur={(e) =>handleProductoBlur(item.id,e.target.value)}
+                    <input value={item.producto} onChange={(e) => handleProductoChange(item.id, e.target.value)} onBlur={(e) => handleProductoBlur(item.id, e.target.value)}
                       className=" text-gray-700border border-gray-200 rounded-lg px-3 py-2 outline-none focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all placeholder:text-gray-400"
                       type="text"
                       placeholder="Buscar producto..."

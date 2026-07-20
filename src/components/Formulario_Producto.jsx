@@ -4,8 +4,10 @@ import { getBrands } from "../services/brand"
 import { getCategory } from "../services/category";
 import { getSuppliers } from "../services/suppliers";
 import Select from 'react-select'
+import { validarProducto } from "../validations/validaciones_producto";
+import { toast } from 'sonner'
 
-export default function FormularioProducto({ onClose , onCreate }) {
+export default function FormularioProducto({ onClose, onCreate }) {
   const [brands, setBrands] = useState([])
   const [categories, setCategories] = useState([])
   const [suppliers, setSuppliers] = useState([])
@@ -38,15 +40,20 @@ export default function FormularioProducto({ onClose , onCreate }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    const check = validarProducto(formData);
+    if (!check.valido) {
+      toast.error(check.mensaje);
+      return;
+    }
+
     try {
-       const validacion = true
-      setEnviar(validacion)
-      const response = await onCreate(formData)
+     await onCreate(formData)
+      toast.success("Producto registrado exitosamente")
       onClose()
-      // return response
     } catch (error) {
       console.error("Error:", error);
-      setEnviar(false)
+      toast.error("Error al registrar producto")
     }
   };
 
@@ -65,25 +72,25 @@ export default function FormularioProducto({ onClose , onCreate }) {
   return (
     <form onSubmit={handleSubmit} className="max-w-md mx-auto p-4">
       <div className="relative">
-        <input type="text" required name="name" value={formData.name} onChange={handleChange} placeholder="Ingrese el nombre"
+        <input type="text"  name="name" value={formData.name} onChange={handleChange} placeholder="Ingrese el nombre"
           className="w-full border mb-3 border-slate-300 rounded-lg pl-5 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
         />
       </div>
 
       <div className="relative">
-        <input type="number" required name="price" value={formData.price} onChange={handleChange} placeholder="Ingrese el precio"
+        <input type="number"  name="price" value={formData.price} onChange={handleChange} placeholder="Ingrese el precio"
           className="w-full border mb-3 border-slate-300 rounded-lg pl-5 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
         />
       </div>
 
       <div className="relative">
-        <input type="number" required name="initial_stock" value={formData.initial_stock} onChange={handleChange} placeholder="Ingrese el stock"
+        <input type="number"  name="initial_stock" value={formData.initial_stock} onChange={handleChange} placeholder="Ingrese el stock"
           className="w-full border mb-3 border-slate-300 rounded-lg pl-5 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
         />
       </div>
 
       <div className="relative">
-        <input type="text" required name="img_url" value={formData.img_url} onChange={handleChange} placeholder="Ingrese la url de la imagen"
+        <input type="text"  name="img_url" value={formData.img_url} onChange={handleChange} placeholder="Ingrese la url de la imagen"
           className="w-full border mb-3 border-slate-300 rounded-lg pl-5 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
         />
       </div>

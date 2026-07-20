@@ -1,6 +1,8 @@
-import {  useState } from "react";
+import { useState } from "react";
+import { toast } from 'sonner'
+import { validarNombre, validarPrecio } from "../validations/validaciones_producto";
 
-export default function FormularioEditarProducto({ onClose ,producto,onUpdate}) {
+export default function FormularioEditarProducto({ onClose, producto, onUpdate }) {
   const [enviar, setEnviar] = useState(false);
 
   const [formData, setFormData] = useState({
@@ -24,14 +26,25 @@ export default function FormularioEditarProducto({ onClose ,producto,onUpdate}) 
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const nombreCheck = validarNombre(formData.name);
+    const precioCheck = validarPrecio(formData.price);
+
+    if (!nombreCheck.valido) {
+      toast.error(nombreCheck.mensaje);
+      return;
+    }
+    if (!precioCheck.valido) {
+      toast.error(precioCheck.mensaje);
+      return;
+    }
+    
     try {
-       const validacion = true
-      setEnviar(validacion)
-      const response = await onUpdate(producto.id,formData)
+      const response = await onUpdate(producto.id, formData)
+      toast.success("Producto actualizado exitosamente");
       onClose()
     } catch (error) {
+      toast.error("Error al actualizar producto")
       console.error("Error:", error);
-      setEnviar(false)
     }
   };
 

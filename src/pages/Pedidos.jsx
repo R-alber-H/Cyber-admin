@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom";
 import { useState } from 'react';
 import ModalDetalle from "../components/Modal_Detalle_Pedido";
 import ModalCambiarEstado from "../components/Modal_Cambiar_estado";
+import { toast } from 'sonner'
 
 export default function Pedidos() {
     const { pedidos, cargando,cambiarEstado } = usePedidos();
@@ -34,9 +35,10 @@ export default function Pedidos() {
     const onConfirmar = async (pedidoId, nuevoEstado) => {
         try {
             await cambiarEstado(pedidoId, nuevoEstado);
-            console.log("Estado cambiado con éxito a:", nuevoEstado);
+            toast.success(`Estado cambiado con éxito a: ${nuevoEstado}`);
         } catch (error) {
-            console.error("Error al cambiar el estado:", error);
+            toast.error("Error al cambiar el estado:")
+            console.error("Error:", error);
         }
     };
 

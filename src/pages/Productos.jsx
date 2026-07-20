@@ -7,6 +7,7 @@ import { crearColumnasProductos } from "../columns/columnsproducts"
 import { useProduct } from '../hooks/useProduct';
 import { HiPlus } from 'react-icons/hi';
 import ModalImcrementarStock from '../components/ModalIncrementarStock';
+import { toast } from 'sonner'
 
 export default function Productos() {
     const [modalAbierto, setModalAbierto] = useState(false);
@@ -34,9 +35,10 @@ export default function Productos() {
     const onConfirmar = async (productoId, cantidad) => {
         try {
             await incrementarStock(productoId, cantidad);
-            console.log("stock cambiado con éxito" );
+            toast.success("Stock actualizado exitosamente");
         } catch (error) {
-            console.error("Error al cambiar stock");
+            toast.error("Error al actualizar stock")
+            console.log("Error:", error)
         }
     };
 
