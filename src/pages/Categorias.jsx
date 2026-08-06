@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { getCategory, crearCategory } from "../services/category"
-import { HiPlus } from "react-icons/hi2" // Asegúrate de tener instalado react-icons
+import { HiPlus } from "react-icons/hi2" 
 
 export default function Categorias() {
   const [categorias, setCategorias] = useState([]);
@@ -20,7 +20,6 @@ export default function Categorias() {
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-6">
-      {/* Cabecera de la sección */}
       <div className="flex flex-row justify-between items-center mb-6">
         <div>
           <h3 className="text-3xl font-bold text-gray-800">Categorías</h3>
@@ -35,7 +34,6 @@ export default function Categorias() {
         </button>
       </div>
 
-      {/* Contenido: Grid de Categorías */}
       {categorias.length === 0 ? (
         <div className="text-center py-12 bg-white rounded-2xl border border-gray-100 shadow-sm">
           <p className="text-gray-500 text-sm">No hay categorías registradas.</p>
@@ -44,20 +42,17 @@ export default function Categorias() {
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
           {categorias.map((categoria) => (
             <div
-              key={categoria.id || categoria._id} // Dependiendo de tu backend si usa id o _id
-              onClick={() => console.log(`Clic en: ${categoria.name || categoria.nombre}`)}
+              key={categoria.id || categoria._id} 
               className="group relative flex items-center p-4 bg-white rounded-2xl border border-gray-200/60 
                          hover:border-blue-300 hover:shadow-md 
                          transition-all duration-300 cursor-pointer"
             >
-              {/* Inicial o ícono */}
               <div className="shrink-0 w-12 h-12 flex items-center justify-center rounded-xl bg-blue-50 text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors duration-300">
                 <span className="font-bold text-base">
                   {(categoria.name || categoria.nombre || "C").charAt(0).toUpperCase()}
                 </span>
               </div>
 
-              {/* Información de la categoría */}
               <div className="ml-4 flex-1">
                 <h4 className="text-sm font-semibold text-gray-800 group-hover:text-blue-600 transition-colors">
                   {categoria.name || categoria.nombre}

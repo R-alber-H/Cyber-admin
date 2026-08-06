@@ -1,5 +1,5 @@
 import { NavLink } from "react-router-dom";
-import { FaHome, FaUsers, FaCog, FaSignOutAlt,FaClipboardList  } from "react-icons/fa";
+import { FaHome, FaUsers, FaCog, FaSignOutAlt,FaClipboardList ,FaThLarge,FaTrademark,FaTruck } from "react-icons/fa";
 import { FaCubes } from "react-icons/fa6";
 import avatar from "../../assets/avatar.png"
 
@@ -110,8 +110,46 @@ export default function Sidebar() {
               >
                 {({ isActive }) => (
                   <>
-                    <FaCog className={`text-lg transition-transform group-hover:scale-110 ${isActive ? "text-orange-500" : "text-zinc-500 group-hover:text-white"}`} />
+                    <FaThLarge className={`text-lg transition-transform group-hover:scale-110 ${isActive ? "text-orange-500" : "text-zinc-500 group-hover:text-white"}`} />
                     <span>Categorias</span>
+                    {isActive && <div className="ml-auto w-1.5 h-1.5 rounded-full bg-orange-500 shadow-glow" />}
+                  </>
+                )}
+              </NavLink>
+            </li>
+             <li>
+              <NavLink
+                to="/marcas"
+                className={({ isActive }) =>
+                  `${baseLinkClass} ${isActive
+                    ? "bg-linear-to-r from-orange-500/10 to-transparent text-orange-500 font-bold"
+                    : "text-zinc-400 hover:text-white hover:bg-zinc-900/50 hover:font-bold"
+                  }`
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    <FaTrademark className={`text-lg transition-transform group-hover:scale-110 ${isActive ? "text-orange-500" : "text-zinc-500 group-hover:text-white"}`} />
+                    <span>Marcass</span>
+                    {isActive && <div className="ml-auto w-1.5 h-1.5 rounded-full bg-orange-500 shadow-glow" />}
+                  </>
+                )}
+              </NavLink>
+            </li>
+             <li>
+              <NavLink
+                to="/proveedores"
+                className={({ isActive }) =>
+                  `${baseLinkClass} ${isActive
+                    ? "bg-linear-to-r from-orange-500/10 to-transparent text-orange-500 font-bold"
+                    : "text-zinc-400 hover:text-white hover:bg-zinc-900/50 hover:font-bold"
+                  }`
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    <FaTruck className={`text-lg transition-transform group-hover:scale-110 ${isActive ? "text-orange-500" : "text-zinc-500 group-hover:text-white"}`} />
+                    <span>Proveedores</span>
                     {isActive && <div className="ml-auto w-1.5 h-1.5 rounded-full bg-orange-500 shadow-glow" />}
                   </>
                 )}

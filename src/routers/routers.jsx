@@ -8,6 +8,8 @@ import RutaPrivada from "./rutaPrivada";
 import Pedidos from "../pages/Pedidos";
 import NuevoPedido from "../pages/NuevoPedido";
 import Categorias from "../pages/Categorias";
+import Marcas from "../pages/Marcas";
+import Proveedores from "../pages/Proveedores";
 
 export default function AppRouters() {
     return (
@@ -22,6 +24,8 @@ export default function AppRouters() {
                     <Route path="/pedidos" element={<Pedidos />} />
                     <Route path="/nuevo_pedido" element={<NuevoPedido />} />
                     <Route path="/categoria" element={<Categorias />} />
+                    <Route path="/marcas" element={<Marcas />} />
+                    <Route path="/proveedores" element={<Proveedores />} />
                 </Route>
             </Route>
         </Routes>
