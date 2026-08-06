@@ -21,7 +21,7 @@ export default function Sidebar() {
         </div>
 
         <nav>
-          <ul className="space-y-5">
+          <ul className="space-y-2">
             <li>
               <NavLink
                 to="/dashboard"
@@ -98,7 +98,7 @@ export default function Sidebar() {
                 )}
               </NavLink>
             </li>
-            <li>
+            {/* <li>
               <NavLink
                 to="/configuracion"
                 className={({ isActive }) =>
@@ -116,7 +116,7 @@ export default function Sidebar() {
                   </>
                 )}
               </NavLink>
-            </li>
+            </li> */}
 
           </ul>
         </nav>
