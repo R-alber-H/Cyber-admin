@@ -9,3 +9,13 @@ export async function getCategory() {
         throw error;
     }
 }
+
+export async function crearCategory(data) {
+    try {
+        const response = await api.post("/categories",data)
+        return response.data
+    } catch (error) {
+         console.error("Error:",error.response?.data || error.message);
+        throw error;
+    }
+}

@@ -33,7 +33,6 @@ export default function NuevoPedido() {
   useEffect(() => {
     const fetchData = async () => {
       const metodos = await getPaymentMethod();
-      console.log(metodos);
       setMetodosPago(metodos);
     };
     fetchData();

@@ -7,6 +7,7 @@ import Productos from "../pages/Productos";
 import RutaPrivada from "./rutaPrivada";
 import Pedidos from "../pages/Pedidos";
 import NuevoPedido from "../pages/NuevoPedido";
+import Categorias from "../pages/Categorias";
 
 export default function AppRouters() {
     return (
@@ -20,6 +21,7 @@ export default function AppRouters() {
                     <Route path="/productos" element={<Productos />} />
                     <Route path="/pedidos" element={<Pedidos />} />
                     <Route path="/nuevo_pedido" element={<NuevoPedido />} />
+                    <Route path="/categoria" element={<Categorias />} />
                 </Route>
             </Route>
         </Routes>
