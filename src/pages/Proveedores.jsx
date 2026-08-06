@@ -1,22 +1,33 @@
 import { useEffect, useState } from "react"
 import { getSuppliers, crearProveedor } from "../services/suppliers";
-import { HiPlus } from "react-icons/hi2" 
+import { HiPlus } from "react-icons/hi2";
+import ModalCrear from "../components/ModalCrear"
 
 export default function Proveedores() {
   const [proveedores, setproveedores] = useState([]);
   const [modalAbierto, setModalAbierto] = useState(false);
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const data = await getSuppliers();
-        setproveedores(data);
-      } catch (error) {
-        console.error("Error al cargar las proveedores:", error);
-      }
-    };
-    fetchData();
-  }, []);
+  const fetchProveedor = async () => {
+       try {
+         const data = await getSuppliers();
+         setproveedores(data);
+       } catch (error) {
+         console.error("Error al cargar los proveedores:", error);
+       }
+     };
+   
+     useEffect(() => {
+       fetchProveedor();
+     }, []);
+   
+     const handleCrearProveedor = async (nombre) => {
+       try {
+         await crearProveedor({ name: nombre }); 
+         await fetchProveedor(); 
+       } catch (error) {
+         console.error("Error al crear proveedor:", error);
+       }
+     };
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-6">
@@ -67,7 +78,12 @@ export default function Proveedores() {
         </div>
       )}
 
-      {/* Aquí puedes colocar tu lógica o componente para el Modal cuando modalAbierto sea true */}
+      <ModalCrear
+                    isOpen={modalAbierto}
+                    onClose={() => setModalAbierto(false)}
+                    onSubmit={handleCrearProveedor}
+                    titulo="Nuevo Proveedor"
+                  />
     </div>
   )
 }

@@ -27,16 +27,16 @@ export default function Sidebar() {
                 to="/dashboard"
                 className={({ isActive }) =>
                   `${baseLinkClass} ${isActive
-                    ? "bg-linear-to-r from-orange-500/10 to-transparent text-white font-bold"
+                    ? "bg-linear-to-r from-orange-500/10 to-transparent text-orange-500 font-bold"
                     : "text-zinc-400 hover:text-white hover:bg-zinc-900/50 hover:font-bold"
                   }`
                 }
               >
                 {({ isActive }) => (
                   <>
-                    <FaHome className={`text-lg transition-transform group-hover:scale-110 ${isActive ? "text-white" : "text-zinc-500 group-hover:text-white"}`} />
+                    <FaHome className={`text-lg transition-transform group-hover:scale-110 ${isActive ? "text-orange-500" : "text-zinc-500 group-hover:text-white"}`} />
                     <span>Dashboard</span>
-                    {isActive && <div className="ml-auto w-1.5 h-1.5 rounded-full bg-white shadow-glow" />}
+                    {isActive && <div className="ml-auto w-1.5 h-1.5 rounded-full text-orange-500 shadow-glow" />}
                   </>
                 )}
               </NavLink>
@@ -46,16 +46,16 @@ export default function Sidebar() {
                 to="/usuarios"
                 className={({ isActive }) =>
                   `${baseLinkClass} ${isActive
-                    ? "bg-linear-to-r from-orange-500/10 to-transparent text-white font-bold"
+                    ? "bg-linear-to-r from-orange-500/10 to-transparent text-orange-500 font-bold"
                     : "text-zinc-400 hover:text-white hover:bg-zinc-900/50 hover:font-bold"
                   }`
                 }
               >
                 {({ isActive }) => (
                   <>
-                    <FaUsers className={`text-lg transition-transform group-hover:scale-110 ${isActive ? "text-white" : "text-zinc-500 group-hover:text-white"}`} />
+                    <FaUsers className={`text-lg transition-transform group-hover:scale-110 ${isActive ? "text-orange-500" : "text-zinc-500 group-hover:text-white"}`} />
                     <span>Usuarios</span>
-                    {isActive && <div className="ml-auto w-1.5 h-1.5 rounded-full bg-white shadow-glow" />}
+                    {isActive && <div className="ml-auto w-1.5 h-1.5 rounded-full text-orange-500 shadow-glow" />}
                   </>
                 )}
               </NavLink>
@@ -65,16 +65,16 @@ export default function Sidebar() {
                 to="/productos"
                 className={({ isActive }) =>
                   `${baseLinkClass} ${isActive
-                    ? "bg-linear-to-r from-orange-500/10 to-transparent text-white font-bold"
+                    ? "bg-linear-to-r from-orange-500/10 to-transparent text-orange-500 font-bold"
                     : "text-zinc-400 hover:text-white hover:bg-zinc-900/50 hover:font-bold"
                   }`
                 }
               >
                 {({ isActive }) => (
                   <>
-                    <FaCubes className={`text-lg transition-transform group-hover:scale-110 ${isActive ? "text-white" : "text-zinc-500 group-hover:text-white"}`} />
+                    <FaCubes className={`text-lg transition-transform group-hover:scale-110 ${isActive ? "text-orange-500" : "text-zinc-500 group-hover:text-white"}`} />
                     <span>Productos</span>
-                    {isActive && <div className="ml-auto w-1.5 h-1.5 rounded-full bg-white shadow-glow" />}
+                    {isActive && <div className="ml-auto w-1.5 h-1.5 rounded-full text-orange-500 shadow-glow" />}
                   </>
                 )}
               </NavLink>
@@ -84,16 +84,16 @@ export default function Sidebar() {
                 to="/pedidos"
                 className={({ isActive }) =>
                   `${baseLinkClass} ${isActive
-                    ? "bg-linear-to-r from-orange-500/10 to-transparent text-white font-bold"
+                    ? "bg-linear-to-r from-orange-500/10 to-transparent text-orange-500 font-bold"
                     : "text-zinc-400 hover:text-white hover:bg-zinc-900/50 hover:font-bold"
                   }`
                 }
               >
                 {({ isActive }) => (
                   <>
-                    <FaClipboardList className={`text-lg transition-transform group-hover:scale-110 ${isActive ? "text-white" : "text-zinc-500 group-hover:text-white"}`} />
+                    <FaClipboardList className={`text-lg transition-transform group-hover:scale-110 ${isActive ? "text-orange-500" : "text-zinc-500 group-hover:text-white"}`} />
                     <span>Pedidos</span>
-                    {isActive && <div className="ml-auto w-1.5 h-1.5 rounded-full bg-white shadow-glow" />}
+                    {isActive && <div className="ml-auto w-1.5 h-1.5 rounded-full bg-orange-500 shadow-glow" />}
                   </>
                 )}
               </NavLink>
@@ -130,7 +130,7 @@ export default function Sidebar() {
                 {({ isActive }) => (
                   <>
                     <FaTrademark className={`text-lg transition-transform group-hover:scale-110 ${isActive ? "text-orange-500" : "text-zinc-500 group-hover:text-white"}`} />
-                    <span>Marcass</span>
+                    <span>Marcas</span>
                     {isActive && <div className="ml-auto w-1.5 h-1.5 rounded-full bg-orange-500 shadow-glow" />}
                   </>
                 )}
@@ -168,7 +168,7 @@ export default function Sidebar() {
             </div>
             <div className="flex flex-col">
               <span className="text-sm font-medium text-zinc-200 group-hover/user:text-white transition-colors">Usuario Admin</span>
-              <span className="text-xs text-zinc-500">admin@cybersac.com</span>
+              <span className="text-xs text-zinc-500">admin@test.com</span>
             </div>
           </div>
           <button className="p-2 text-zinc-500 hover:text-red-400 rounded-lg hover:bg-red-500/10 transition-all cursor-pointer" title="Cerrar Sesión">

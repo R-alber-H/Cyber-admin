@@ -1,23 +1,33 @@
 import { useEffect, useState } from "react"
 import { getCategory, crearCategory } from "../services/category"
 import { HiPlus } from "react-icons/hi2" 
+import ModalCrear from "../components/ModalCrear"
 
 export default function Categorias() {
   const [categorias, setCategorias] = useState([]);
   const [modalAbierto, setModalAbierto] = useState(false);
 
+  const fetchCategorias = async () => {
+    try {
+      const data = await getCategory();
+      setCategorias(data);
+    } catch (error) {
+      console.error("Error al cargar las categorías:", error);
+    }
+  };
+
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const data = await getCategory();
-        setCategorias(data);
-      } catch (error) {
-        console.error("Error al cargar las categorías:", error);
-      }
-    };
-    fetchData();
+    fetchCategorias();
   }, []);
 
+  const handleCrearCategoria = async (nombre) => {
+    try {
+      await crearCategory({ name: nombre }); 
+      await fetchCategorias(); 
+    } catch (error) {
+      console.error("Error al crear la categoría:", error);
+    }
+  };
   return (
     <div className="max-w-6xl mx-auto px-4 py-6">
       <div className="flex flex-row justify-between items-center mb-6">
@@ -66,7 +76,12 @@ export default function Categorias() {
         </div>
       )}
 
-      {/* Aquí puedes colocar tu lógica o componente para el Modal cuando modalAbierto sea true */}
+     <ModalCrear
+        isOpen={modalAbierto}
+        onClose={() => setModalAbierto(false)}
+        onSubmit={handleCrearCategoria}
+        titulo="Nueva Categoría"
+      />
     </div>
   )
 }

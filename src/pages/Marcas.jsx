@@ -1,22 +1,33 @@
 import { useEffect, useState } from "react"
 import { getBrands, crearmarca } from "../services/brand"; 
-import { HiPlus } from "react-icons/hi2" 
+import { HiPlus } from "react-icons/hi2" ;
+import ModalCrear from "../components/ModalCrear"
 
 export default function Marcas() {
   const [marcas, setMarcas] = useState([]);
   const [modalAbierto, setModalAbierto] = useState(false);
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const data = await getBrands();
-        setMarcas(data);
-      } catch (error) {
-        console.error("Error al cargar las marcas:", error);
-      }
-    };
-    fetchData();
-  }, []);
+ const fetchMarcas = async () => {
+     try {
+       const data = await getBrands();
+       setMarcas(data);
+     } catch (error) {
+       console.error("Error al cargar las marcas:", error);
+     }
+   };
+ 
+   useEffect(() => {
+     fetchMarcas();
+   }, []);
+ 
+   const handleCrearMarca = async (nombre) => {
+     try {
+       await crearmarca({ name: nombre }); 
+       await fetchMarcas(); 
+     } catch (error) {
+       console.error("Error al crear la marca:", error);
+     }
+   };
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-6">
@@ -67,7 +78,12 @@ export default function Marcas() {
         </div>
       )}
 
-      {/* Aquí puedes colocar tu lógica o componente para el Modal cuando modalAbierto sea true */}
+      <ModalCrear
+              isOpen={modalAbierto}
+              onClose={() => setModalAbierto(false)}
+              onSubmit={handleCrearMarca}
+              titulo="Nueva Marca"
+            />
     </div>
   )
 }
