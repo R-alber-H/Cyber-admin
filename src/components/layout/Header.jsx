@@ -27,7 +27,7 @@ export default function Header() {
         <button 
         onClick={cerrarSeccion}
         className="flex items-center gap-2 text-red-600 hover:text-red-700">
-          <FaSignOutAlt />Salir</button>
+          <FaSignOutAlt />Cerrar Sesion</button>
       </div>
     </header>
   );

@@ -1,15 +1,17 @@
 import { useEffect, useState } from "react";
-import { MdEmail } from "react-icons/md";
-import { getBrands } from "../services/brand"
+import { getBrands } from "../services/brand";
 import { getCategory } from "../services/category";
 import { getSuppliers } from "../services/suppliers";
-import Select from 'react-select'
+import Select from 'react-select';
+import { validarProducto } from "../validations/validaciones_producto";
+import { toast } from 'sonner';
+import { HiX } from "react-icons/hi";
 
-export default function FormularioProducto({ onClose , onCreate }) {
-  const [brands, setBrands] = useState([])
-  const [categories, setCategories] = useState([])
-  const [suppliers, setSuppliers] = useState([])
-  const [enviar, setEnviar] = useState(false);
+export default function FormularioProducto({ onClose, onCreate }) {
+  const [brands, setBrands] = useState([]);
+  const [categories, setCategories] = useState([]);
+  const [suppliers, setSuppliers] = useState([]);
+  const [loading, setLoading] = useState(false);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -24,126 +26,202 @@ export default function FormularioProducto({ onClose , onCreate }) {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-
     let valorFinal = value;
     if (name === "price" || name === "initial_stock") {
       valorFinal = value === "" ? "" : Number(value);
     }
-
-    setFormData({
-      ...formData,
-      [name]: valorFinal,
-    });
+    setFormData({ ...formData, [name]: valorFinal });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const check = validarProducto(formData);
+    if (!check.valido) {
+      toast.error(check.mensaje);
+      return;
+    }
+
     try {
-       const validacion = true
-      setEnviar(validacion)
-      const response = await onCreate(formData)
-      onClose()
-      // return response
+      setLoading(true);
+      await onCreate(formData);
+      toast.success("Producto registrado exitosamente");
+      onClose();
     } catch (error) {
       console.error("Error:", error);
-      setEnviar(false)
+      toast.error("Error al registrar producto");
+    } finally {
+      setLoading(false);
     }
   };
 
   useEffect(() => {
     const fetchData = async () => {
-      const brands = await getBrands();
-      const suppliers = await getSuppliers();
-      const categories = await getCategory();
-      setBrands(brands);
-      setSuppliers(suppliers);
-      setCategories(categories);
+      try {
+        const [brandsData, suppliersData, categoriesData] = await Promise.all([
+          getBrands(),
+          getSuppliers(),
+          getCategory()
+        ]);
+        setBrands(brandsData);
+        setSuppliers(suppliersData);
+        setCategories(categoriesData);
+      } catch (error) {
+        console.error("Error cargando dependencias:", error);
+      }
     };
     fetchData();
   }, []);
 
+  const customSelectStyles = {
+    control: (base, state) => ({
+      ...base,
+      backgroundColor: '#f9fafb',
+      borderColor: state.isFocused ? '#3b82f6' : '#cbd5e1',
+      borderRadius: '0.75rem',
+      padding: '2px',
+      boxShadow: state.isFocused ? '0 0 0 2px rgba(59, 130, 246, 0.2)' : 'none',
+      '&:hover': { borderColor: '#cbd5e1' }
+    }),
+    placeholder: (base) => ({ ...base, color: '#94a3b8', fontSize: '0.875rem' }),
+    option: (base, state) => ({
+      ...base,
+      backgroundColor: state.isSelected ? '#3b82f6' : state.isFocused ? '#eff6ff' : 'white',
+      color: state.isSelected ? 'white' : '#1e293b',
+      fontSize: '0.875rem'
+    })
+  };
+
   return (
-    <form onSubmit={handleSubmit} className="max-w-md mx-auto p-4">
-      <div className="relative">
-        <input type="text" required name="name" value={formData.name} onChange={handleChange} placeholder="Ingrese el nombre"
-          className="w-full border mb-3 border-slate-300 rounded-lg pl-5 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
-        />
-      </div>
-
-      <div className="relative">
-        <input type="number" required name="price" value={formData.price} onChange={handleChange} placeholder="Ingrese el precio"
-          className="w-full border mb-3 border-slate-300 rounded-lg pl-5 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
-        />
-      </div>
-
-      <div className="relative">
-        <input type="number" required name="initial_stock" value={formData.initial_stock} onChange={handleChange} placeholder="Ingrese el stock"
-          className="w-full border mb-3 border-slate-300 rounded-lg pl-5 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
-        />
-      </div>
-
-      <div className="relative">
-        <input type="text" required name="img_url" value={formData.img_url} onChange={handleChange} placeholder="Ingrese la url de la imagen"
-          className="w-full border mb-3 border-slate-300 rounded-lg pl-5 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
-        />
-      </div>
-
-      <div className="relative mb-3">
-        <select
-          name="brand_id"
-          value={formData.brand_id || ""}
-          onChange={handleChange}
-          className="w-full border border-slate-300 rounded-lg pl-5 pr-10 py-3 bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 appearance-none cursor-pointer"
-        >
-          <option value="">Seleccione marca</option>
-          {brands.map((brand) => (
-            <option key={brand.id} value={brand.id}>
-              {brand.name}
-            </option>
-          ))}
-        </select>
-        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
-          <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" /></svg>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4 overflow-y-auto">
+      <div className="bg-white rounded-2xl shadow-xl w-full max-w-lg overflow-hidden border border-gray-100 my-8">
+        
+        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
+          <div>
+            <h3 className="text-lg font-bold text-gray-800">Nuevo Producto</h3>
+            <p className="text-xs text-gray-400">Ingresa los datos generales del producto</p>
+          </div>
+          <button
+            onClick={onClose}
+            className="text-gray-400 hover:text-gray-600 p-1.5 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer"
+          >
+            <HiX size={20} />
+          </button>
         </div>
-      </div>
 
-      <div className="mb-3">
-        <Select
-          isMulti
-          options={categories.map(c => ({ value: c.id, label: c.name }))}
-          placeholder="Selecciona categoria"
-          onChange={(seleccionadas) => {
-            const ids = seleccionadas.map((s) => s.value);
-            setFormData({
-              ...formData,
-              category_ids: ids,
-            });
-          }}
-        />
-      </div>
+        <form onSubmit={handleSubmit} className="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+          
+          <div>
+            <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1">Nombre</label>
+            <input 
+              type="text" 
+              name="name" 
+              value={formData.name} 
+              onChange={handleChange} 
+              placeholder="Ej. Laptop Gamer"
+              className="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 bg-gray-50 transition-all"
+            />
+          </div>
 
-      <div className="relative mb-3">
-        <select
-          name="supplier_id"
-          value={formData.supplier_id || ""}
-          onChange={handleChange}
-          className="w-full border border-slate-300 rounded-lg pl-5 pr-10 py-3 bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 appearance-none cursor-pointer"
-        >
-          <option value="">Seleccione proveedor</option>
-          {suppliers.map((supplier) => (
-            <option key={supplier.id} value={supplier.id}>
-              {supplier.name}
-            </option>
-          ))}
-        </select>
-        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
-          <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" /></svg>
-        </div>
-      </div>
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1">Precio ($)</label>
+              <input 
+                type="number" 
+                name="price" 
+                value={formData.price} 
+                onChange={handleChange} 
+                placeholder="0.00"
+                className="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 bg-gray-50 transition-all"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1">Stock Inicial</label>
+              <input 
+                type="number" 
+                name="initial_stock" 
+                value={formData.initial_stock} 
+                onChange={handleChange} 
+                placeholder="0"
+                className="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 bg-gray-50 transition-all"
+              />
+            </div>
+          </div>
 
-      <button type="submit" disabled={enviar} className="mt-4 w-full text-white px-4 py-3 rounded-lg bg-linear-to-r from-[#af6ab3] to-[#4968da] font-medium hover:opacity-90 transition-opacity cursor-pointer">
-        Registrar
-      </button>
-    </form>
+          <div>
+            <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1">URL de la Imagen</label>
+            <input 
+              type="text" 
+              name="img_url" 
+              value={formData.img_url} 
+              onChange={handleChange} 
+              placeholder="https://ejemplo.com/imagen.jpg"
+              className="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 bg-gray-50 transition-all"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1">Marca</label>
+            <select
+              name="brand_id"
+              value={formData.brand_id || ""}
+              onChange={handleChange}
+              className="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 bg-gray-50 transition-all cursor-pointer"
+            >
+              <option value="">Seleccione marca</option>
+              {brands.map((brand) => (
+                <option key={brand.id} value={brand.id}>{brand.name}</option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1">Categorías</label>
+            <Select
+              isMulti
+              styles={customSelectStyles}
+              options={categories.map(c => ({ value: c.id, label: c.name }))}
+              placeholder="Selecciona categorías..."
+              onChange={(seleccionadas) => {
+                const ids = seleccionadas.map((s) => s.value);
+                setFormData({ ...formData, category_ids: ids });
+              }}
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1">Proveedor</label>
+            <select
+              name="supplier_id"
+              value={formData.supplier_id || ""}
+              onChange={handleChange}
+              className="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 bg-gray-50 transition-all cursor-pointer"
+            >
+              <option value="">Seleccione proveedor</option>
+              {suppliers.map((supplier) => (
+                <option key={supplier.id} value={supplier.id}>{supplier.name}</option>
+              ))}
+            </select>
+          </div>
+
+          <div className="flex justify-end gap-3 pt-4 border-t border-gray-100">
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-4 py-2.5 text-sm font-medium text-gray-600 bg-gray-100 hover:bg-gray-200 rounded-xl transition-all cursor-pointer"
+            >
+              Cancelar
+            </button>
+            <button 
+              type="submit" 
+              disabled={loading} 
+              className="px-5 py-2.5 text-sm font-medium text-white rounded-xl bg-linear-to-r from-[#af6ab3] to-[#4968da] hover:opacity-90 transition-opacity shadow-sm disabled:opacity-50 cursor-pointer"
+            >
+              {loading ? "Registrando..." : "Registrar Producto"}
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
   );
 }

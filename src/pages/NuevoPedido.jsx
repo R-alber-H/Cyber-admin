@@ -2,8 +2,10 @@ import { useState, useEffect } from "react";
 import { useProduct } from '../hooks/useProduct';
 import { TiDelete } from "react-icons/ti";
 import { getPaymentMethod } from "../services/payment_method_service";
-import {create } from "../services/pedidosService"
+import { create } from "../services/pedidosService"
 import { useNavigate } from "react-router-dom";
+import { toast } from 'sonner'
+import { validarPedido } from "../validations/validaciones_pedido";
 
 export default function NuevoPedido() {
 
@@ -31,7 +33,6 @@ export default function NuevoPedido() {
   useEffect(() => {
     const fetchData = async () => {
       const metodos = await getPaymentMethod();
-      console.log(metodos);
       setMetodosPago(metodos);
     };
     fetchData();
@@ -82,12 +83,18 @@ export default function NuevoPedido() {
     return productos.reduce((acc, item) => {
       const cantidad = Number(item.cantidad) || 0;
       const precio = Number(item.precio) || 0;
-      const subtotal = cantidad * precio ;
+      const subtotal = cantidad * precio;
       return acc + subtotal;
     }, 0);
   };
 
   const guardarPedido = async () => {
+    const check = validarPedido({dni, nombre, email, productos, metodoPago, delivery, direccion});
+    if (!check.valido) {
+      toast.error(check.mensaje);
+      return;
+    }
+
     const details = productos
       .filter((item) => item.idProducto && Number(item.cantidad) > 0)
       .map((item) => ({
@@ -95,10 +102,10 @@ export default function NuevoPedido() {
         quantity: Number(item.cantidad),
       }));
 
-    const customer ={
-      name : nombre,
-      dni : dni,
-      email : email,
+    const customer = {
+      name: nombre,
+      dni: dni,
+      email: email,
     };
 
     const pedido = {
@@ -108,10 +115,15 @@ export default function NuevoPedido() {
       is_delivery: delivery,
       delivery_address: direccion,
     };
+    try {
+      await create(pedido);
+      toast.success("Pedido registrado exitosamente");
+      navigate("/pedidos")
+    } catch (error) {
+      console.log("Error:", error)
+      toast.error("Pedido no Registrado")
+    }
 
-    await create(pedido)
-    console.log("Pedido registrado")
-    navigate("/pedidos")
   }
 
   return (
@@ -128,45 +140,36 @@ export default function NuevoPedido() {
 
         <div className="flex flex-wrap items-end gap-6 bg-slate-50 p-4 rounded-xl border border-slate-100">
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="cliente_dni" className="text-xs text-slate-500 font-semibold uppercase tracking-wider">
-              DNI del Cliente
-            </label>
+            <label htmlFor="cliente_dni" className="text-xs text-slate-500 font-semibold uppercase tracking-wider">DNI del Cliente</label>
             <input
               type="text"
               id="cliente_dni"
               value={dni}
               onChange={(e) => setDni(e.target.value)}
-              required
               placeholder="Ejm: 12345678"
               className="w-40 border border-slate-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
             />
           </div>
 
           <div className="flex flex-col gap-1.5 flex-1 min-w-50">
-            <label htmlFor="cliente_nombre" className="text-xs text-slate-500 font-semibold uppercase tracking-wider">
-              Nombre Completo
-            </label>
+            <label htmlFor="cliente_nombre" className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Nombre Completo</label>
             <input
               type="text"
               id="cliente_nombre"
               value={nombre}
               onChange={(e) => setNombre(e.target.value)}
-              required
               placeholder="Ejm: Juan Pérez"
               className="w-full border border-slate-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
             />
           </div>
 
           <div className="flex flex-col gap-1.5 flex-1 min-w-55">
-            <label htmlFor="cliente_email" className="text-xs text-slate-500 font-semibold uppercase tracking-wider">
-              Correo Electrónico
-            </label>
+            <label htmlFor="cliente_email" className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Correo Electrónico</label>
             <input
               type="email"
               id="cliente_email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              required
               placeholder="Ejm: juan@correo.com"
               className="w-full border border-slate-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
             />
@@ -216,7 +219,7 @@ export default function NuevoPedido() {
               {productos.map((item, index) => (
                 <tr key={item.id}>
                   <td className="py-3 px-4 ">
-                    <input value={item.producto} onChange={(e) => handleProductoChange(item.id, e.target.value)} onBlur={(e) =>handleProductoBlur(item.id,e.target.value)}
+                    <input value={item.producto} onChange={(e) => handleProductoChange(item.id, e.target.value)} onBlur={(e) => handleProductoBlur(item.id, e.target.value)}
                       className=" text-gray-700border border-gray-200 rounded-lg px-3 py-2 outline-none focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all placeholder:text-gray-400"
                       type="text"
                       placeholder="Buscar producto..."
@@ -264,8 +267,7 @@ export default function NuevoPedido() {
           {delivery ? (
             <input value={direccion} onChange={(e) => setDireccion(e.target.value)}
               type="text"
-              required
-              placeholder="Ingrese la Direccion"
+              placeholder="Ingrese la direccion de entrega"
               className="flex-1 border border-slate-300 rounded-lg pl-5 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           ) : (

@@ -9,3 +9,12 @@ export async function getBrands() {
     throw error;
 }
 }
+
+export async function crearmarca(data) {
+    try {
+        const response = await api.post("/brands",data)
+    } catch (error) {
+    console.error("Error:", error.response?.data || error.message);
+    throw error;
+}
+}

@@ -30,7 +30,7 @@ export function crearColumnasPedidos(onVerPedido, onCambiarEstado) {
         {
             header: "Direccion Entrega",
             accessor: "delivery_address",
-            render: (value) => <span className="text-gray-500">{value}</span>
+            render: (value) => <span className="text-gray-500">{value? value : "Entrega en tienda"}</span>
         },
         {
             header: "Entrega",
