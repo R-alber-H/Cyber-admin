@@ -10,6 +10,7 @@ import NuevoPedido from "../pages/NuevoPedido";
 import Categorias from "../pages/Categorias";
 import Marcas from "../pages/Marcas";
 import Proveedores from "../pages/Proveedores";
+import Perfil from "../pages/Perfil";
 
 export default function AppRouters() {
     return (
@@ -26,6 +27,7 @@ export default function AppRouters() {
                     <Route path="/categoria" element={<Categorias />} />
                     <Route path="/marcas" element={<Marcas />} />
                     <Route path="/proveedores" element={<Proveedores />} />
+                    <Route path="/perfil" element={<Perfil />} />
                 </Route>
             </Route>
         </Routes>

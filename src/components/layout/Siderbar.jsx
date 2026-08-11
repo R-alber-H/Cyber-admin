@@ -162,18 +162,18 @@ export default function Sidebar() {
 
       <div className=" pt-4 mt-auto">
         <div className="flex items-center justify-between p-2 rounded-xl hover:bg-zinc-900/30 transition-colors group/user">
-          <div className="flex items-center gap-3">
-            <div className="h-9 w-9 rounded-full bg-zinc-800 border border-zinc-700 flex items-center justify-center font-semibold text-sm text-white">
+          <NavLink to="/perfil" className="flex items-center gap-3 flex-1 min-w-0">
+            <div className="h-9 w-9 rounded-full bg-zinc-800 border border-zinc-700 flex items-center justify-center font-semibold text-sm text-white shrink-0">
               US
             </div>
-            <div className="flex flex-col">
-              <span className="text-sm font-medium text-zinc-200 group-hover/user:text-white transition-colors">Usuario Admin</span>
-              <span className="text-xs text-zinc-500">admin@test.com</span>
+            <div className="flex flex-col truncate">
+              <span className="text-sm font-medium text-zinc-200 group-hover/user:text-white transition-colors truncate">
+                Usuario Admin
+              </span>
+              <span className="text-xs text-zinc-500 truncate">admin@test.com</span>
             </div>
-          </div>
-          <button className="p-2 text-zinc-500 hover:text-red-400 rounded-lg hover:bg-red-500/10 transition-all cursor-pointer" title="Cerrar Sesión">
-            <FaSignOutAlt className="text-md" />
-          </button>
+          </NavLink>
+          
         </div>
       </div>
 
